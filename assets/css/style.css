@@ -14,6 +14,16 @@
   font-display: swap;
 }
 
+/* Fallback for the three name characters on devices without DengXian. */
+@font-face {
+  font-family: "Noto Sans SC Name";
+  src: url("../fonts/noto-sans-sc-name.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+987E, U+660C, U+5B87;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
   --paper: #fff;
@@ -87,7 +97,7 @@ section + section { margin-top: 26px; }
 .avatar { margin: 0 auto 16px; object-fit: cover; border-radius: 50%; }
 h1 span {
   display: block;
-  font: 400 19px/1.42 "SimHei", "黑体", "Heiti SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font: 400 19px/1.42 "DengXian", "等线", "Noto Sans SC Name", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   letter-spacing: .15em;
   padding-left: .15em;
   margin-top: 5px;
@@ -101,7 +111,12 @@ h1 span {
   font: 14px/1.5 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   margin-top: 8px;
 }
-.social-icons { display: flex; justify-content: center; gap: 9px; margin: 21px auto 0; }
+.social-icons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 252px;
+  margin: 21px auto 0;
+}
 .social-icons a {
   color: var(--heading);
   display: flex;
@@ -109,12 +124,12 @@ h1 span {
   flex-direction: column;
   justify-content: center;
   gap: 7px;
-  width: 57px;
   min-height: 47px;
   font: 500 12px/1.2 var(--sans);
 }
 .social-icons a:hover { text-decoration: none; color: var(--link); }
-.social-icons a:last-child:hover svg { color: #80ac19; }
+.social-icons a[href^="https://orcid.org/"]:hover svg { color: #80ac19; }
+.social-icons a[href^="https://www.zhihu.com/"]:hover svg { color: #1772f6; }
 
 .about p + p { margin-top: 10px; }
 .news li {
@@ -258,7 +273,7 @@ pre {
   h1 span { margin-top: 3px; font-size: 18px; }
   .position { margin-top: 8px; }
   .email { margin-top: 4px; }
-  .social-icons { margin-top: 13px; gap: 14px; }
+  .social-icons { margin-top: 13px; }
   .links a, .links button { min-height: 34px; padding: 8px 12px; }
 }
 @media (max-width: 600px) {

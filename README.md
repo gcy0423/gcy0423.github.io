@@ -9,6 +9,7 @@ Academic homepage at Beijing Institute of Technology. Open `index.html` in a bro
 - Under Academic Service, add one list item per journal or conference. For repeat conference reviews, append the year to the same item.
 - Each paper uses a `li.pub-row` element with a unique ID, a figure, a list of authors, links and an embedded BibTeX entry. Place new figures in `assets/img/`.
 - The profile image is `assets/img/touxiang.jpg`. The browser tab uses `assets/img/aircraft.svg`.
+- The Chinese name uses DengXian Regular (400) when installed. A three-character subset of [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) provides a fallback on other devices. Its license is in `assets/licenses/Noto-Sans-SC-OFL.txt`.
 - Layout and color settings are in `assets/css/style.css`. The figure viewer and citation controls are in `assets/js/home.js`.
 
 For GitHub Pages, keep `index.html`, `.nojekyll` and `assets/` together in the publishing root.
